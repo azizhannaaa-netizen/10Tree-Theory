@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>نظرية الشجرة في ريادة الأعمال | عزيز إلياس حنا</title>
+  <meta name="description" content="برنامج تدريبي تفاعلي يقدّم إطار نظرية الشجرة للقيادة وريادة الأعمال: الجذور، الجذع، الأغصان، الثمار." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a;      /* slate-900 */
+      --card:#111827;    /* gray-900 */
+      --muted:#94a3b8;   /* slate-400 */
+      --text:#e5e7eb;    /* gray-200 */
+      --brand:#22c55e;   /* green-500 */
+      --accent:#38bdf8;  /* sky-400 */
+      --ring: rgba(34,197,94,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b1226, #0f172a 60%);color:var(--text);font-family:'Cairo', system-ui, sans-serif;}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.75);backdrop-filter: blur(8px);border-bottom:1px solid rgba(148,163,184,.15)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .brand .logo{width:38px;height:38px;border-radius:12px;background:radial-gradient(60% 60% at 50% 30%, #22c55e 0%, #14532d 100%);display:grid;place-items:center;box-shadow:0 10px 30px rgba(34,197,94,.25)}
+    .brand .logo svg{width:22px;height:22px;fill:#d1fae5}
+    .nav a{opacity:.9}
+    .navlinks{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:14px;border:1px solid rgba(148,163,184,.25);background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      box-shadow:0 10px 30px rgba(2,6,23,.4), inset 0 0 0 1px rgba(255,255,255,.03); color:var(--text)}
+    .btn:hover{transform:translateY(-1px);border-color:rgba(148,163,184,.45)}
+    .btn.primary{background:linear-gradient(180deg, #22c55e, #16a34a);color:#03120a;border:0;box-shadow:0 12px 30px var(--ring)}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding:46px 0}
+    .tag{display:inline-block;background:rgba(56,189,248,.15);color:#bae6fd;border:1px solid rgba(56,189,248,.3);padding:6px 12px;border-radius:999px;font-size:14px}
+    h1{font-size:clamp(28px,4vw,46px);line-height:1.15;margin:14px 0 10px;font-weight:800}
+    .lead{color:var(--muted);font-size:18px}
+    .hero-card{border:1px solid rgba(148,163,184,.18);background:linear-gradient(180deg, rgba(17,24,39,.85), rgba(17,24,39,.6));padding:22px;border-radius:22px}
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.grid.cols-3{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.grid.cols-3{grid-template-columns:1fr}.grid.cols-2{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg, rgba(17,24,39,.9), rgba(15,23,42,.6));border:1px solid rgba(148,163,184,.18);border-radius:22px;padding:18px}
+    .card h3{margin:6px 0 6px}
+    .kpi{display:flex;align-items:center;gap:12px}
+    .kpi .icon{width:36px;height:36px;border-radius:12px;background:rgba(34,197,94,.15);display:grid;place-items:center;border:1px solid rgba(34,197,94,.35)}
+    section{padding:48px 0}
+    .section-title{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+    .muted{color:var(--muted)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:6px 10px;border-radius:999px;border:1px dashed rgba(148,163,184,.35);font-size:14px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .foot{padding:28px 0;border-top:1px solid rgba(148,163,184,.15);color:#94a3b8;font-size:14px}
+    /* simple scroll */
+    html{scroll-behavior:smooth}
+    .anchor-offset{scroll-margin-top:80px}
+    /* form */
+    form{display:grid;gap:12px}
+    input, textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.25);background:#0b1220;color:var(--text)}
+    input:focus, textarea:focus{outline:2px solid var(--ring);border-color:transparent}
+    label{font-size:14px;color:var(--muted)}
+    .notice{font-size:13px;color:#9ca3af}
+    .divider{height:1px;background:linear-gradient(90deg, rgba(148,163,184,.05), rgba(148,163,184,.35), rgba(148,163,184,.05));margin:8px 0 14px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2c.6 0 1.2.26 1.6.72l2.2 2.39c.24.26.58.41.94.41h3.2c1.1 0 2 .9 2 2v3.2c0 .36.15.7.41.94l2.39 2.2c.94.87.94 2.33 0 3.2l-2.39 2.2c-.26.24-.41.58-.41.94v3.2c0 1.1-.9 2-2 2h-3.2c-.36 0-.7.15-.94.41l-2.2 2.39c-.87.94-2.33.94-3.2 0l-2.2-2.39c-.24-.26-.58-.41-.94-.41H4.26c-1.1 0-2-.9-2-2v-3.2c0-.36-.15-.7-.41-.94L-.34 16.1c-.94-.87-.94-2.33 0-3.2l2.39-2.2c.26-.24.41-.58.41-.94V6.56c0-1.1.9-2 2-2h3.2c.36 0 .7-.15.94-.41l2.2-2.39C10.8 2.26 11.4 2 12 2z"/></svg>
+        </span>
+        <span>نظرية الشجرة</span>
+      </a>
+      <nav class="navlinks">
+        <a href="#about">عن البرنامج</a>
+        <a href="#modules">المحاور</a>
+        <a href="#outcomes">المخرجات</a>
+        <a href="#contact" class="btn">تواصل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <span class="tag">برنامج تدريبي • قيادة وريادة</span>
+        <h1>"نظرية الشجرة" لإطلاق قيادتك ومشروعك بثبات</h1>
+        <p class="lead">نموذج عملي يربط بين <strong>الجذور (القيم)</strong>، <strong>الجذع (التخطيط)</strong>، <strong>الأغصان (العلاقات والخبرة)</strong> و<strong>الثمار (النتائج)</strong> لصناعة مسار نجاح متوازن.
+        </p>
+        <div class="cta">
+          <a href="#contact" class="btn primary">احجز جلسة تعريفية</a>
+          <a href="#modules" class="btn" aria-label="تعرّف على المحاور">استكشف المحاور</a>
+        </div>
+        <div class="chips" style="margin-top:14px">
+          <span class="chip">ريادة الأعمال</span>
+          <span class="chip">القيادة الذاتية</span>
+          <span class="chip">مهارات الحياة</span>
+          <span class="chip">تخطيط استراتيجي</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="grid cols-2">
+          <div class="card">
+            <div class="kpi">
+              <span class="icon">🌱</span>
+              <div>
+                <div class="muted">المستوى</div>
+                <strong>مبتدئ → متوسط</strong>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <p class="muted">صمم للمجموعات الشبابية وروّاد الأعمال الناشئين، مع تطبيقات عملية قابلة للتنفيذ.</p>
+          </div>
+          <div class="card">
+            <div class="kpi">
+              <span class="icon">⏱️</span>
+              <div>
+                <div class="muted">المدة المقترحة</div>
+                <strong>يوم واحد أو يومان</strong>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <p class="muted">3 ساعات لكل جلسة، قابلة للتكييف حسب احتياج الجهة المستضيفة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="anchor-offset">
+      <div class="section-title">
+        <h2>عن البرنامج</h2>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>الرؤية</h3>
+          <p class="muted">منح المشاركين إطارًا واضحًا لبناء مشروعهم وحياتهم المهنية على أسس ثابتة تبدأ من الداخل (القيم) وتمتد إلى الخارج (النتائج).</p>
+        </div>
+        <div class="card">
+          <h3>المنهجية</h3>
+          <p class="muted">جلسات تفاعلية + ورش تطبيقية + تمارين جماعية + خطط شخصية قابلة للقياس والمتابعة.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules" class="anchor-offset">
+      <div class="section-title">
+        <h2>محاور البرنامج</h2>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>الجذور</h3>
+          <p class="muted">توضيح القيم والمبادئ، بناء الهوية والرسالة، مواءمة الأهداف مع منظومة القيم.</p>
+        </div>
+        <div class="card">
+          <h3>الجذع</h3>
+          <p class="muted">التخطيط الاستراتيجي، صياغة الأهداف الذكية، تصميم خارطة طريق عملية.</p>
+        </div>
+        <div class="card">
+          <h3>الأغصان</h3>
+          <p class="muted">تنمية العلاقات والشراكات، اكتساب الخبرات، إدارة الموارد والوقت.</p>
+        </div>
+        <div class="card">
+          <h3>الأوراق</h3>
+          <p class="muted">بناء السمعة الشخصية، عرض القيمة، التواصل المؤثر، سرد القصص.</p>
+        </div>
+        <div class="card">
+          <h3>الثمار</h3>
+          <p class="muted">قياس النتائج والأثر، التحسين المستمر، توثيق قصص النجاح والاستدامة.</p>
+        </div>
+        <div class="card">
+          <h3>التطبيق</h3>
+          <p class="muted">مشروع تخرج عملي: خطة 30-60-90 يومًا لكل مشارك مع مؤشرات أداء.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="outcomes" class="anchor-offset">
+      <div class="section-title">
+        <h2>مخرجات التعلم</h2>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>خطة شخصية</h3>
+          <p class="muted">وثيقة عمل واقعية بخطوات أسبوعية.</p>
+        </div>
+        <div class="card">
+          <h3>مهارات قيادية</h3>
+          <p class="muted">اتخاذ القرار، حل المشكلات، التفكير النقدي.</p>
+        </div>
+        <div class="card">
+          <h3>شبكة علاقات</h3>
+          <p class="muted">نشاطات تواصل موجّهة لبناء فرص تعاون.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="anchor-offset">
+      <div class="section-title">
+        <h2>تواصل معنا</h2>
+        <span class="muted">لحجز تدريب أو طلب عرض سعر</span>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <form action="https://formspree.io/f/your-id" method="POST">
+            <label>الاسم الكامل
+              <input name="name" required placeholder="اكتب اسمك هنا" />
+            </label>
+            <label>البريد الإلكتروني
+              <input type="email" name="email" required placeholder="you@example.com" />
+            </label>
+            <label>الجهة / المؤسسة
+              <input name="organization" placeholder="اسم الجمعية أو المؤسسة" />
+            </label>
+            <label>رسالتك
+              <textarea name="message" rows="5" placeholder="اكتب احتياجك أو موعدًا مقترحًا"></textarea>
+            </label>
+            <button class="btn primary" type="submit">إرسال الرسالة</button>
+            <p class="notice">ملاحظة: غيّر رابط الفورم إلى معرّفك في Formspree أو أي خدمة نماذج مجانية.</p>
+          </form>
+        </div>
+        <div class="card">
+          <h3>معلومات سريعة</h3>
+          <ul class="muted" style="line-height:1.9;margin:0;padding:0 18px">
+            <li>المدرّب: عزيز إلياس حنا</li>
+            <li>الموقع: لبنان</li>
+            <li>اللغة: العربية (متاح بالإنجليزية عند الطلب)</li>
+            <li>الفئة المستهدفة: شباب، طلاب، روّاد أعمال</li>
+          </ul>
+          <div class="divider"></div>
+          <h3>ملفات قابلة للإرسال</h3>
+          <p class="muted">بروشور PDF، عرض تقديمي، خطة تدريب تفصيلية. (أخبرنا لتزويدك بها.)</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container foot">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <span>© <span id="year"></span> نظرية الشجرة – عزيز إلياس حنا</span>
+      <div class="chips">
+        <a class="chip" href="#top">العودة للأعلى ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
